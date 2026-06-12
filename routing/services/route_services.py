@@ -1,6 +1,6 @@
 import requests
 from django.conf import settings
-
+from django.core.cache import cache
 
 class RouteService:
     BASE_URL = 'https://api.openrouteservice.org'
@@ -10,6 +10,18 @@ class RouteService:
         start_coordinates,
         destination_coordinates,
     ):
+        cache_key = (
+            f"route_"
+            f"{start_coordinates[0]}_"
+            f"{start_coordinates[1]}_"
+            f"{destination_coordinates[0]}_"
+            f"{destination_coordinates[1]}"
+        )
+
+        cached_route = cache.get(cache_key)
+
+        if cached_route:
+            return cached_route
 
         response = requests.post(
             f"{cls.BASE_URL}/v2/directions/driving-car/geojson",
@@ -30,7 +42,16 @@ class RouteService:
 
         response.raise_for_status()
 
-        return response.json()
+        response.raise_for_status()
+
+        route = response.json()
+
+        cache.set(
+            cache_key,
+            route,
+            timeout=60 * 60,
+        )  
+        return route
 
     @staticmethod
     def get_distance(route):

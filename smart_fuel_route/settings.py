@@ -135,4 +135,11 @@ SPECTACULAR_SETTINGS = {
     'VERSION': '1.0.0',
 }
 
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "LOCATION": "smart-fuel-route",
+    }
+}
+
 
