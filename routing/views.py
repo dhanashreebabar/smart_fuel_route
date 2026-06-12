@@ -21,7 +21,7 @@ class RouteView(APIView):
             start_coordinates = GeocodeService.geocode_address(start)
             destination_coordinates = GeocodeService.geocode_address(destination)
         except Exception as e:
-            return Response({"error": "An error hasoccured while geocoding addresses."}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+            return Response({"error": "An error has occurred while geocoding addresses."}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
         if not start_coordinates:
             return Response({"error": "Invalid start location."}, status=400)
         if not destination_coordinates:

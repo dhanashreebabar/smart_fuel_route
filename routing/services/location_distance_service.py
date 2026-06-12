@@ -16,4 +16,4 @@ class LocationDistanceService:
         a= (math.sin(del_phi/2)**2+ math.cos(phi1)* math.cos(phi2)*math.sin(del_lambda/2)**2)
         d= 2*radius*math.atan2(math.sqrt(a), math.sqrt(1-a))
 
-        return d * radius
+        return d
